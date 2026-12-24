@@ -2,15 +2,27 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "no
 
 const html = readFileSync("index.html", "utf8");
 const socialCard = readFileSync("og.png").toString("base64");
+const heroBg = readFileSync("assets/hero-bg.png").toString("base64");
 const mindMemosHero = readFileSync("assets/mindmemos-hero.png").toString("base64");
 const llm4adHome = readFileSync("assets/llm4ad-next-home-clean.png").toString("base64");
+const mindSkillOsComingSoon = readFileSync("assets/mindskillos-coming-soon.png").toString("base64");
+const frontierScience = readFileSync("assets/frontier-science.png").toString("base64");
+const frontierTimeseries = readFileSync("assets/frontier-timeseries.png").toString("base64");
+const frontierEda = readFileSync("assets/frontier-eda.png").toString("base64");
+const frontierDecision = readFileSync("assets/frontier-decision.png").toString("base64");
 
 const worker = `
 const html = ${JSON.stringify(html)};
 const socialCard = ${JSON.stringify(socialCard)};
 const imageAssets = {
+  "/assets/hero-bg.png": ${JSON.stringify(heroBg)},
   "/assets/mindmemos-hero.png": ${JSON.stringify(mindMemosHero)},
-  "/assets/llm4ad-next-home-clean.png": ${JSON.stringify(llm4adHome)}
+  "/assets/llm4ad-next-home-clean.png": ${JSON.stringify(llm4adHome)},
+  "/assets/mindskillos-coming-soon.png": ${JSON.stringify(mindSkillOsComingSoon)},
+  "/assets/frontier-science.png": ${JSON.stringify(frontierScience)},
+  "/assets/frontier-timeseries.png": ${JSON.stringify(frontierTimeseries)},
+  "/assets/frontier-eda.png": ${JSON.stringify(frontierEda)},
+  "/assets/frontier-decision.png": ${JSON.stringify(frontierDecision)}
 };
 
 function decodeBase64(value) {
